@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferans</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Preferans</h1>
+    <div class="header-info">
+      <span id="hand-no">Runde 1</span>
+      <span id="contract-info"></span>
+      <button id="help-btn" class="ghost">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="table" aria-label="Spieltisch">
+      <div class="seat seat-west" id="seat-1">
+        <div class="seat-label" id="label-1">West</div>
+        <div class="opponent-hand" id="hand-1"></div>
+        <div class="seat-meta" id="meta-1"></div>
+      </div>
+
+      <div class="center">
+        <div class="trick-area" id="trick-area">
+          <div class="trick-slot slot-west" id="trick-1"></div>
+          <div class="trick-slot slot-north" id="trick-talon"></div>
+          <div class="trick-slot slot-east" id="trick-2"></div>
+          <div class="trick-slot slot-south" id="trick-0"></div>
+        </div>
+        <div class="table-note" id="table-note"></div>
+      </div>
+
+      <div class="seat seat-east" id="seat-2">
+        <div class="seat-label" id="label-2">Ost</div>
+        <div class="opponent-hand" id="hand-2"></div>
+        <div class="seat-meta" id="meta-2"></div>
+      </div>
+
+      <div class="seat seat-south" id="seat-0">
+        <div class="seat-label" id="label-0">Süd (Sie)</div>
+        <div class="own-hand" id="hand-0"></div>
+        <div class="seat-meta" id="meta-0"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Punkte</h2>
+      <table id="score-table">
+        <thead>
+          <tr><th>Spieler</th><th>Pulka</th><th>Berg</th><th>Whists</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Aktion</h2>
+      <div id="action-area"></div>
+
+      <h2>Protokoll</h2>
+      <ul id="log" aria-live="polite"></ul>
+    </aside>
+  </main>
+
+  <dialog id="hand-dialog">
+    <h2 id="hand-dialog-title">Stichspiel beendet</h2>
+    <div id="hand-dialog-body"></div>
+    <menu>
+      <button id="hand-dialog-ok">Weiter</button>
+    </menu>
+  </dialog>
+
+  <dialog id="game-dialog">
+    <h2>Partie beendet</h2>
+    <div id="game-dialog-body"></div>
+    <menu>
+      <button id="game-dialog-ok">Neues Spiel</button>
+    </menu>
+  </dialog>
+
+  <dialog id="help-dialog">
+    <h2>Regeln (vereinfacht)</h2>
+    <div id="help-dialog-body">
+      <p><strong>Karten:</strong> Französisches Blatt mit 32 Karten (7 bis Ass).
+         Drei Spieler: Sie (Süd) gegen West und Ost.</p>
+      <p><strong>Reizen:</strong> Reihenfolge 6♠ &lt; 6♣ &lt; 6♦ &lt; 6♥ &lt; 6 o.T. &lt; 7♠ … &lt; 8 o.T. &lt; Misère &lt; 9♠ … &lt; 10 o.T.
+         Wer das höchste Gebot hält, spielt allein gegen die beiden anderen. Alle passen: neu geben.</p>
+      <p><strong>Whist:</strong> Die Gegner können das Spiel „whisten“ und versuchen,
+         dem Alleinspieler Stiche abzunehmen. Whist-Norm: 10&nbsp;−&nbsp;Vertragsstufe (bei 6ern also 4 Stiche).
+         Whistet niemand, spielt der Alleinspieler „auf die grüne“. Höchstens ein Whist.</p>
+      <p><strong>Talon:</strong> Der Alleinspieler nimmt die zwei verdeckten Karten auf und legt zwei beliebige ab.
+         In der Misère bleibt der Talon offen beiseite liegen und es wird nicht whistet;
+         der Spieler links vom Alleinspieler spielt aus.</p>
+      <p><strong>Spiel:</strong> 10 Stiche. Farbzwang gilt; ohne Farbe muss (außer in der Misère) gestochen werden.</p>
+      <p><strong>Wertung (vereinfacht):</strong></p>
+      <ul>
+        <li>Vertrag erfüllt: Pulka +2 pro Stufe über 5 (6→2, 7→4, 8→6, 9→8, 10→10); Misère → 10.</li>
+        <li>Vertrag verfehlt: 2 pro fehlendem Stich in den eigenen Berg; Misère: 10 pro Stich.</li>
+        <li>Whist: 2 Whists pro genommenem Stich; jeder Stich unter der Norm: 2 in den eigenen Berg.</li>
+        <li>„Auf die grüne“ und passender Gegner: die Gegner erhalten nichts.</li>
+        <li>Alle passen: neu geben. Endstand: Whists − 10 × Berg. Ziel: Pulka 10.</li>
+      </ul>
+      <p class="muted">Die Computergegner reizen und whisten nach empirisch kalibrierten Schwellwerten.</p>
+    </div>
+    <menu>
+      <button id="help-dialog-ok">Schließen</button>
+    </menu>
+  </dialog>
+
+  <script src="js/core.js"></script>
+  <script src="js/bidding.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
