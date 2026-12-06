@@ -1,0 +1,11 @@
+{
+  "name": "preferans",
+  "version": "1.0.0",
+  "description": "Preferans gegen zwei Computergegner (32-Karten-Blatt, vereinfachte klassische Regeln)",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "sim": "node scripts/sim.js 100",
+    "start": "node -e \"require('http').createServer((req,res)=>{const fs=require('fs');const p='.'+(req.url==='/'?'/index.html':req.url.split('?')[0]);fs.readFile(p,(e,d)=>{if(e){res.statusCode=404;res.end();return;}const mime=p.endsWith('.css')?'text/css':p.endsWith('.js')?'text/javascript':'text/html';res.setHeader('Content-Type',mime+'; charset=utf-8');res.end(d);});}).listen(8080,()=>console.log('http://localhost:8080'));\""
+  }
+}
